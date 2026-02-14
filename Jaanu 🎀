@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Motuuu ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+background:linear-gradient(135deg,#ff416c,#ff4b2b);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('love.jpg');
+background-size:cover;
+background-position:center;
+}
+
+h1{font-size:40px;margin-bottom:15px;}
+
+.message{
+max-width:700px;
+font-size:18px;
+line-height:1.7;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+background:white;
+color:#ff416c;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#ff416c;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+text-align:center;
+}
+
+.heart{
+position:fixed;
+color:pink;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>Motuuu ❤️</h1>
+
+<div class="message">
+I'm sorry n bacha, paise nahi bache the mere pas isiliye koi pyara sa gift nahi le laya tumhare liye Valentine ka ☹️.  
+Even ek chocolate bhi nahi dilayi maine tumko 😭.  
+Par gift dunga pakka 🫂.
+</div>
+
+<button onclick="openProposal()">Will You Be My Valentine? 💘</button>
+</div>
+
+<div class="popup" id="proposalBox">
+<h2>Will You Be My Valentine ?? 💖</h2>
+<button onclick="sayYes()">YES 💞</button>
+<button id="noBtn" onmouseover="moveNo()">Jisne YES nahi kiya wo Lesbian 🏳️‍🌈</button>
+</div>
+
+<div class="popup" id="loveMessage">
+<h1>I Love You So Much Motuuu ❤️</h1>
+<p>Mera Pyara Bacha 🫂</p>
+</div>
+
+<script>
+
+function openProposal(){
+document.getElementById("proposalBox").style.display="block";
+}
+
+function sayYes(){
+document.getElementById("proposalBox").style.display="none";
+document.getElementById("loveMessage").style.display="block";
+}
+
+function moveNo(){
+var btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+
+// Floating hearts
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+</script>
+
+</body>
+</html>
